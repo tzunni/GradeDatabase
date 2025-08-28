@@ -1,0 +1,40 @@
+* {
+  font-family: "Trebuchet MS", "Lucida Sans Unicode", "Lucida Grande",
+    "Lucida Sans", Arial, sans-serif;
+}
+ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #00274c;
+}
+html,
+body {
+  height: 99%;
+}
+body {
+  display: flex;
+  flex-direction: column;
+}
+#footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+}
+#title {
+  display: flexbox;
+  justify-content: space-between;
+  align-items: center;
+  color: white;
+  text-align: center;
+  padding-top: 14px;
+  text-decoration: none;
+}
+#columngrid {
+  flex: 1 0 auto;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}

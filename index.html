@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>University Database Interface</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/x-icon" href="csuf.svg" />
+  </head>
+  <body>
+    <div id="title">
+      <ul>
+        <li>
+          <img
+            src="csuf.svg"
+            style="padding: 15px; padding-top: 40px; width: 15%; height: auto"
+          />
+        </li>
+        <li><h1>University Database Interface</h1></li>
+      </ul>
+    </div>
+
+    <div id="columngrid">
+      <div id="professor">
+        <h2>For Professors:</h2>
+        <div id="prof_classes">
+          <form action="interface.php" method="GET">
+            <label for="prof_ssn">Enter Professor's SSN:</label><br />
+            <input type="text" id="prof_ssn" name="prof_ssn" /><br /><br />
+            <input
+              type="submit"
+              name="list_professor_classes"
+              value="List Professor's Classes"
+            />
+          </form>
+        </div>
+        <br />
+        <div id="prof_grades">
+          <form action="interface.php" method="GET">
+            <label for="course_id">Enter Course ID:</label><br />
+            <input type="text" id="course_id" name="course_id" /><br /><br />
+            <label for="section_id">Enter Section ID:</label><br />
+            <input type="text" id="section_id" name="section_id" /><br /><br />
+            <input
+              type="submit"
+              name="count_grades"
+              value="Count Grades for Course Section"
+            />
+          </form>
+        </div>
+      </div>
+      <div
+        style="
+          height: 310px;
+          margin: 10px;
+          margin-right: 30px;
+          border-left: thin solid lightgray;
+        "
+      ></div>
+      <div id="student">
+        <h2>For Students:</h2>
+        <div id="student_sections">
+          <form action="interface.php" method="GET">
+            <label for="course_id">Enter Course ID:</label><br />
+            <input type="text" id="course_id" name="course_id" /><br /><br />
+            <input
+              type="submit"
+              name="list_course_sections"
+              value="List Course Sections"
+            />
+          </form>
+        </div>
+        <br />
+        <div id="student_courses">
+          <form action="interface.php" method="GET">
+            <label for="student_cwid">Enter Student's CWID:</label><br />
+            <input
+              type="text"
+              id="student_cwid"
+              name="student_cwid"
+            /><br /><br />
+            <input
+              type="submit"
+              name="list_student_courses"
+              value="List Student's Courses"
+            />
+          </form>
+        </div>
+      </div>
+    </div>
+    <footer
+      class="footer"
+      style="background-color: #00274c; color: white; padding: 14px"
+    >
+      Keith Bui, Duy Nguyen, Kyle Kim - CPSC332 2024
+    </footer>
+  </body>
+</html>

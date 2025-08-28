@@ -1,0 +1,149 @@
+CREATE DATABASE cs332c6;
+USE cs332c6;
+
+CREATE TABLE Professors (
+    ssn INT NOT NULL,
+    street TEXT,
+    city TEXT,
+    zipcode INT,
+    state VARCHAR(2),
+    name TEXT,
+    phonenum BIGINT,
+    sex CHAR,
+    title TEXT,
+    salary INT,
+    secid INT,
+    collegedegrees JSON,
+    PRIMARY KEY(ssn)
+);
+
+CREATE TABLE Departments (
+    deptid INT NOT NULL,
+    deptname TEXT,
+    deptphone BIGINT,
+    location TEXT,
+    chairssn INT,
+    studentid JSON,
+    PRIMARY KEY(deptid)
+);
+
+CREATE TABLE Students (
+    cwid INT NOT NULL,
+    firstname TEXT,
+    lastname TEXT,
+    studentaddress TEXT,
+    studentphone BIGINT,
+    PRIMARY KEY(cwid)
+);
+
+CREATE TABLE Sections (
+    sectionid INT NOT NULL,
+    classroom TEXT,
+    numofseats INT,
+    meetingdays TEXT,
+    starttime DATE,
+    endtime DATE,
+    cid INT,
+    profssn INT,
+    PRIMARY KEY(sectionid)
+);
+
+CREATE TABLE Courses (
+    courseid INT NOT NULL,
+    coursetitle TEXT,
+    units INT,
+    textbookisbn BIGINT,
+    deid INT,
+    prereqcourses JSON,
+    PRIMARY KEY(courseid)
+);
+CREATE TABLE Enrollment (
+    studentid INT,
+    secid INT,
+    cid INT,
+    grade VARCHAR(2),
+    PRIMARY KEY(studentid, secid, cid)
+);
+
+
+
+
+INSERT INTO Professors (ssn, street, city, zipcode, state, name, phonenum, sex, title, salary, secid, collegedegrees)
+VALUES 
+    (283405307, '412 Main St', 'Carson', 90220, 'CA', 'Michael Meyers', 5624413471, 'M', 'Professor', 83750, 1, '{"1": "PhD in Computer Science", "2": "PhD in Mathematics"}'),
+    (330247891, '456 Elm St', 'Anaheim', 92805, 'CA', 'Jane Smith', 7142324092, 'F', 'Associate Professor', 65650, 2, '{"1": "PhD in Mathematics"}'),
+    (330697812, '789 Parkview Ln', 'Irvine', 92612, 'CA', 'Alice Johnson', 2134809090, 'F', 'Assistant Professor', 62500, 3, '{"1": "PhD in Economics"}');
+
+
+INSERT INTO Departments (deptid, deptname, deptphone, location, chairssn, studentid)
+VALUES 
+    (1, 'Computer Science', 5551412563, 'Smith Hall', 283405307, '{"1": 1001, "2": 1004, "3": 1008}'),
+    (2, 'Mathematics', 5553234411, 'Jones Hall', 330247891, '{"1": 1002, "2": 1003, "3": 1004, "4": 1005, "5": 1006, "6": 1007}');
+
+
+
+INSERT INTO Students (cwid, firstname, lastname, studentaddress, studentphone)
+VALUES
+    (1001, 'Johnny', 'Tsunami', '323 Jeffery Rd', 7146979823),
+    (1002, 'Mitch', 'Smith', '410 Francis Ave', 3109328054),
+    (1003, 'Michael', 'Johnson', '789 Maple St', 6618237534),
+    (1004, 'Emily', 'Bui', '987 Pine St', 9492535738),
+    (1005, 'David', 'Brown', '135 Cedar St', 9495230893),
+    (1006, 'Sarah', 'Jones', '246 Birch St', 4429027890),
+    (1007, 'Daniel', 'Garcia', '579 Walnut St', 7142338976),
+    (1008, 'Emma', 'Lee', '864 Cherry St', 6575340890);
+
+
+INSERT INTO Courses (courseid, coursetitle, units, textbookisbn, deid, prereqcourses)
+VALUES
+    (1, 'Introduction to Computer Science', 3, 9780123456789, 1, NULL),
+    (2, 'Linear Algebra', 4, 9789876543210, 2, '[1]'),
+    (3, 'Data Structures and Algorithms', 3, 9781234567890, 1, NULL),
+    (4, 'Introduction to Statistics', 3, 9780987654321, 3, '[2]');
+
+INSERT INTO Sections (sectionid, classroom, numofseats, meetingdays, starttime, endtime, cid, profssn)
+VALUES
+    (1, 'Room A101', 30, 'MWF', '2024-05-10 08:00:00', '2024-05-10 09:30:00', 1, 283405307),
+    (2, 'Room B202', 25, 'TTh', '2024-05-11 10:00:00', '2024-05-11 11:30:00', 1, 330247891),
+    (3, 'Room C303', 40, 'MWF', '2024-05-10 10:00:00', '2024-05-10 11:30:00', 2, 283405307),
+    (4, 'Room D404', 35, 'TTh', '2024-05-11 08:00:00', '2024-05-11 09:30:00', 2, 330247891),
+    (5, 'Room E505', 20, 'MWF', '2024-05-10 13:00:00', '2024-05-10 14:30:00', 3, 283405307),
+    (6, 'Room F606', 15, 'TTh', '2024-05-11 13:00:00', '2024-05-11 14:30:00', 3, 330247891);
+
+INSERT INTO Enrollment (studentid, secid, cid, grade)
+VALUES
+    (1001, 1, 1, 'A'),
+    (1001, 3, 2, 'B'),
+    (1001, 5, 3, 'C'),
+    (1001, 2, 6, 'A'),
+    (1002, 1, 1, 'A'),
+    (1002, 3, 2, 'C'),
+    (1002, 5, 3, 'B'),
+    (1002, 2, 6, 'B'),
+    (1003, 2, 1, 'B+'),
+    (1003, 4, 2, 'A-'),
+    (1003, 6, 3, 'A'),
+    (1003, 1, 6, 'B'),
+    (1004, 2, 1, 'A'),
+    (1004, 4, 2, 'B'),
+    (1004, 6, 3, 'C'),
+    (1004, 1, 6, 'B+'),
+    (1005, 3, 1, 'B'),
+    (1005, 5, 3, 'A'),
+    (1005, 1, 6, 'C'),
+    (1005, 2, 6, 'A-'),
+    (1006, 3, 1, 'C'),
+    (1006, 5, 3, 'B+'),
+    (1006, 1, 6, 'A'),
+    (1006, 2, 6, 'A-'),
+    (1007, 4, 1, 'B'),
+    (1007, 6, 4, 'A'),
+    (1007, 1, 6, 'A-'),
+    (1007, 2, 6, 'B-'),
+    (1008, 4, 1, 'A-'),
+    (1008, 6, 4, 'B-'),
+    (1008, 1, 2, 'A'),
+    (1008, 2, 2, 'B'),
+    (1008, 1, 6, 'C-'),
+    (1008, 2, 6, 'A-');
+
